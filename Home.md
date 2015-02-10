@@ -4,6 +4,11 @@ Please feel free to modify existing content, or to add new pages of your own!
 
 ## Instructions, Tips and Tricks
 
+* [[Set Up your Gentoo PC for Cross-Compilation with crossdev]]
+    * [[Build a B3 Kernel on your crossdev PC]]
+    * [[Set Up your crossdev PC for Distributed Compilation with distcc]]
+        * [[Set Up your B2 as a distcc Client]]
+
 _Link created pages here!_
 
 ## The Small Print
