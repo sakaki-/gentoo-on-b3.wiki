@@ -6,7 +6,7 @@ This guide assumes that you have already set up `layman`, `crossdev` and the [ge
 
 ## Building a B3-Compatible Kernel
 
-First, we need to download some kernel sources; you can use any that you like, but for simplicity, in this guide we'll use the standard gentoo-sources package (which contains the standard [kernel.org](https://www.kernel.org) sources, with Gentoo's standard patchset applied.
+First, we need to download some kernel sources; you can use any that you like, but for simplicity, in this guide we'll use the standard gentoo-sources package (which contains the [kernel.org](https://www.kernel.org) sources, with Gentoo's standard patchset applied).
 
 So, let's say you wanted 3.18.6, the version used in the current live USB image. You should issue the following to pull down the sources (note we use `--nodeps` here; we don't actually want to cross-emerge the `perl` etc. tools that'll be used to patch the sources, as you already have them in your native architecture (`amd64` or whatever) and they'll be called from there):
 ```
