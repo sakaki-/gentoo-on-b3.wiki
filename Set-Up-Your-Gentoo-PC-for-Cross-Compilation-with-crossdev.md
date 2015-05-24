@@ -8,7 +8,7 @@ It isn't hard to set up - all the steps you'll need are provided in this guide.
 
 ## Installing the gentoo-b3 Repository
 
-As of version >=2.2.16 of Portage, my [custom Gentoo overlay](https://github.com/sakaki-/gentoo-b3-overlay) for the B2 is best installed via the new [plug-in sync system](https://wiki.gentoo.org/wiki/Project:Portage/Sync).
+As of version >=2.2.16 of Portage, my [custom Gentoo overlay](https://github.com/sakaki-/gentoo-b3-overlay) for the B3 is best installed via the new [plug-in sync system](https://wiki.gentoo.org/wiki/Project:Portage/Sync).
 
 If you haven't already installed **git**(1), do so first:
 
