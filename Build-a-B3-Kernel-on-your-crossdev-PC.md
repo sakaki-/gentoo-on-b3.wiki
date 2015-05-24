@@ -14,7 +14,9 @@ gentoo_pc ~ # PORTDIR_OVERLAY="/usr/local/portage-crossdev" ARCH="arm" armv5tel-
 ```
 This may take some time to complete, depending on the speed of your network connection.
 
-> Note also that while this particular kernel version's ebuild (4.0.1) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`),
+> Note also that while this particular kernel version's ebuild (4.0.1) _was_ in the Gentoo repository at the time of writing, it may have been purged by the time you read this (Gentoo only keeps a subset of all available kernel versions as ebuilds at any point in time). In that case, simply use a more modern version. You can use a tool like `eix` to show all the currently available ebuild versions for a given package (such as `gentoo-sources`).
+
+> Incidentally, the prefix use of `PORTDIR_OVERLAY` here is to avoid polluting the `/etc/portage/make.conf` file (since setting this variable is now deprecated, but is currently required for `crossdev`).
 
 Now, go into the source directory (`crossdev` automatically keeps things separate from your normal sysroot, to avoid pollution):
 ```
