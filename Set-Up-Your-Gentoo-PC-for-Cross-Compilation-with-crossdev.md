@@ -70,4 +70,4 @@ Once this command completes, congratulations, you have a shiny new cross-compila
 
 Now that you have a toolchain, you can make use of it to:
 * compile a B3 kernel directly on your PC (see [[this guide|Build a B3 Kernel on your crossdev PC]]); and
-* set up `distcc` so that your PC can act as a distributed compilation server for you B3 (see [[this guide|Set Up Your crossdev PC for Distributed Compilation with distcc]]).
+* set up `distcc` so that your PC can act as a distributed compilation server for your B3 (see [[this guide|Set Up Your crossdev PC for Distributed Compilation with distcc]]).
