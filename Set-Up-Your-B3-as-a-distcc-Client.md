@@ -24,7 +24,7 @@ That's it! You're now ready to roll.
 
 ## Using distcc
 
-Now you have everything set up, using distributed cross-compilation from your B3 is really easy. In fact, the (installed) scripts `genup-lite` and `buildkernel-b3` will _automatically_ make use of it - so the next time you update your system, or build a new kernel on the B3, you should notice a significant speed-up.
+Now you have everything set up, using distributed cross-compilation from your B3 is really easy. In fact, the (installed) scripts `genup` and `buildkernel-b3` will _automatically_ make use of it - so the next time you update your system, or build a new kernel on the B3, you should notice a significant speed-up.
 
 To use `distcc` when performing a normal `make` or `emerge`, simply prefix the command with `pump`. So for example:
 
