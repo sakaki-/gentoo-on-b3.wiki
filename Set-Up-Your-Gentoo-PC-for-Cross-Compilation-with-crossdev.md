@@ -35,7 +35,7 @@ Then run:
 
     gentoo_pc ~ # emaint sync --repo gentoo-b3
 
-If you are running on the stable branch by default, allow **~\<your-pc-arch\>** keyword files from this repository. Make sure that `/etc/portage/package.accept_keywords` exists, and is a directory. Then issue: e.g.:
+If you are running on the stable branch by default, allow **~\<your-pc-arch\>** keyword files from this repository. To do so, make sure that `/etc/portage/package.accept_keywords` exists, and is a directory. Then issue: e.g.:
 
     gentoo_pc ~ # echo '*/*::gentoo-b3 ~amd64' >> /etc/portage/package.accept_keywords/gentoo-b3-repo
 
