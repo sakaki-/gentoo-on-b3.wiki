@@ -1,12 +1,12 @@
 # B3 Gentoo Live-USB 1.7.0 Special Edition (SE)
 
-Bootable live-USB of Gentoo Linux for the Excito B3 miniserver, with Linux 4.1.6,<br>plus a turnkey version of [Gordon's port](https://github.com/gordonb3) of the original Excito UI (beta) and [LMS](https://en.wikipedia.org/wiki/Logitech_Media_Server).
+Bootable live-USB of Gentoo Linux for the Excito B3 miniserver, with Linux 4.1.6,<br>plus a turnkey version of [Gordon's port](https://github.com/gordonb3/bubba-overlay) of the original Excito UI (beta) and [LMS](https://en.wikipedia.org/wiki/Logitech_Media_Server).
 
 ## Description
 
 
 <img src="https://raw.githubusercontent.com/sakaki-/resources/master/excito/b3/Excito_b3.jpg" alt="Excito B3" width="250px" align="right"/>
-This project contains a special edition of the bootable [1.7.0 live-USB](https://github.com/sakaki-/gentoo-on-b3) for the B3 miniserver, which has had [Gordon's port](https://github.com/gordonb3) of the familiar Bubba web UI, together with Logitech Media Server (LMS), pre-installed and configured for your convenience.
+This project contains a special edition of the bootable [1.7.0 live-USB](https://github.com/sakaki-/gentoo-on-b3) for the B3 miniserver, which has had [Gordon's port](https://github.com/gordonb3/bubba-overlay) of the familiar Bubba web UI, together with Logitech Media Server (LMS), pre-installed and configured for your convenience.
 
 You can use it as a rescue disk, to play with Gordon's UI port, or as the starting point to install Gentoo Linux on your B3's main hard drive. It can even use it on a diskless B3. No soldering, compilation, or [U-Boot](http://www.denx.de/wiki/U-Boot/WebHome) flashing is required! You can run it _without_ harming your B3's existing software; however, any changes you make while running the system *will* be saved to the USB (i.e., there is persistence).
 
@@ -115,4 +115,4 @@ Please see the main [`gentoo-on-b3` page](https://github.com/sakaki-/gentoo-on-b
 
 If you have any problems, questions or comments regarding this project, feel free to drop me a line! (sakaki@deciban.com)
 
-Comments on the Excito port should be directed to Gordon, either via [the Excito development forum](http://forum.excito.com/viewforum.php?f=7) or [his GitHub page](https://github.com/gordonb3).
+Comments on the Excito port should be directed to Gordon, either via [the Excito development forum](http://forum.excito.com/viewforum.php?f=7) or [his GitHub page](https://github.com/gordonb3/bubba-overlay).
