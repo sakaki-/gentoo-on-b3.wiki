@@ -79,8 +79,8 @@ About 20 seconds after the LED turns green in step 3, above, you should be able 
 Because the image is setup to run Gordon's port of the Excito web UI on boot, you can access this immediately your B3 comes up.
 
 To access this, connect your client (PC, Mac, iPad etc.) to your B3, as follows:
-* _Either_ connect your client to the **lan** port of your B3, using an Ethernet cable (a regular cable is fine, you don't need to use a crossover); _or_
-* (if you have a wireless-enabled B3) connect to the "b3" WiFi network (the passphrase is `changeme`).
+* _Either_ connect your client to the **lan** port of your B3, using an Ethernet cable (a regular cable is fine, you don't need to use a crossover);
+* _Or_, if you have a wireless-enabled B3 (and client), connect your client to the "b3" WiFi network (the passphrase is `changeme`).
 
 Then, fire up a web browser on your client, and navigate to `http://b3/admin/`. You should now be able to see the familiar B3 front page:
 
