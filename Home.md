@@ -8,6 +8,7 @@ Please feel free to modify existing content, or to add new pages of your own!
     * [[Build a B3 Kernel on your crossdev PC]]
     * [[Set Up your crossdev PC for Distributed Compilation with distcc]]
         * [[Set Up your B3 as a distcc Client]]
+* [[B3 Gentoo Live USB 1.7.0 Special Edition]]
 
 _Link created pages here!_
 
