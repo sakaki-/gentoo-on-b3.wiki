@@ -87,7 +87,7 @@ Then, fire up a web browser on your client, and navigate to `http://b3/admin/`. 
 <img src="https://raw.githubusercontent.com/sakaki-/resources/master/excito/b3/b3_ui_login_small.png" alt="Excito B3 UI - Login"/>
 
 You can log in to the web interface as user `admin`, password `admin` (remember to enable JavaScript).
-> If you have trouble connecting using `http://b3/admin` address (which may happen if you are running e.g. ABE under NoScript), try using `http://192.168.10.1/admin/` instead.
+> If you have trouble connecting using `http://b3/admin/` address (which may happen if you are running e.g. ABE under NoScript), try using `http://192.168.10.1/admin/` instead.
 
 After that, feel free to explore! Most of the functions of the web UI should work, for example, you can turn services on and off:
 
