@@ -107,6 +107,8 @@ Of course, if you prefer, you can also log into the B3 using `ssh root@b3` (the 
 
 Note that you should be able to browse the web etc. from your client (assuming that you connected the B3's `wan` port to your network prior to boot, and the WAN settings are correct - the system ships with a DHCP client running on the WAN interface, which should work for most situations).
 
+> One situation where you may experience problems with external web browsing (etc.) from connected clients, is where your `wan` network is _also_ using the 192.168.10.xxx subnet. In such a case, simply connect to your b3 (via lan or WiFi, as just described) and change the subnet settings for the `lan` side to a non-conflicting value, then save and restart. This issue will not affect most users, however.
+
 ## Using Gentoo
 
 Of course, since this is a fully-featured Gentoo live-USB, you can install new packages etc. should you wish to do so. Any packages you install, or other changes you make, while running the live-USB are saved on the USB key, but do _not_ affect your existing Excito system, so you can run Gentoo for a while, then reboot back into your Excito system and continue to use it as normal, then boot back into the USB at a later date - any changes you made will still be there when you do.
