@@ -78,6 +78,8 @@ About 20 seconds after the LED turns green in step 3, above, you should be able 
 
 Because the image is setup to run Gordon's port of the Excito web UI on boot, you can access this immediately your B3 comes up.
 
+> As shipped, this SE version has the `wan` interface configured as a DHCP client, and the `lan` interface as a DHCP server. The address of the B3 itself (on the `lan` side) is 192.168.10.1).
+
 To do so, connect your client (PC, Mac, iPad etc.) to your B3, as follows:
 * _Either_ connect your client to the **lan** port of your B3, using an Ethernet cable (a regular cable is fine, you don't need to use a crossover);
 * _Or_, if you have a wireless-enabled B3 (and client), connect your client to the "b3" WiFi network (the passphrase is `changeme`).
@@ -109,7 +111,7 @@ Note that you should be able to browse the web etc. from your client (assuming t
 
 Of course, since this is a fully-featured Gentoo live-USB, you can install new packages etc. should you wish to do so. Any packages you install, or other changes you make, while running the live-USB are saved on the USB key, but do _not_ affect your existing Excito system, so you can run Gentoo for a while, then reboot back into your Excito system and continue to use it as normal, then boot back into the USB at a later date - any changes you made will still be there when you do.
 
-Please see the main [`gentoo-on-b3` page](https://github.com/sakaki-/gentoo-on-b3) for details (it also contains details of how to install your running live-USB system - including the `bubba` UI and any changes you have made - to the B3's HDD, should you wish).
+Please see the main [`gentoo-on-b3` page](https://github.com/sakaki-/gentoo-on-b3) for details (it also contains instructions for the installation of your running live-USB system - including the `bubba` UI and any changes you have made - to the B3's HDD, should you wish to do so).
 
 ## Feedback Welcome!
 
