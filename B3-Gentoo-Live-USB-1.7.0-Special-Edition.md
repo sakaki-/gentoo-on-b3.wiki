@@ -115,6 +115,11 @@ Of course, since this is a fully-featured Gentoo live-USB, you can install new p
 
 Please see the main [`gentoo-on-b3` page](https://github.com/sakaki-/gentoo-on-b3) for details (it also contains instructions for the installation of your running live-USB system - including the `bubba` UI and any changes you have made - to the B3's HDD, should you wish to do so).
 
+NB - should you wish to install to HDD, please run the following command on your B3 first (it will ensure you have the correct version of the install scripts):
+```
+b3 ~ # emaint sync --repo gentoo-b3 && emerge -v sys-apps/b3-init-scripts 
+```
+
 ## Feedback Welcome!
 
 If you have any problems, questions or comments regarding this project, feel free to drop me a line! (sakaki@deciban.com)
