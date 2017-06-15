@@ -74,13 +74,19 @@ auto-sync = no
 
 Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
 
-    gentoo_pc ~ # crossdev --stable --target armv5tel-softfloat-linux-gnueabi
+```console
+gentoo_pc ~ # crossdev --stable --target armv5tel-softfloat-linux-gnueabi
+```
 
 It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
 
-Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! Just one final step - ensure that your current overlays are also available when cross-emerging. Issue:
+Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There are just a few final steps - to ensure that your current overlays are also available when cross-emerging, and to ensure that you have an appropriate profile in place in your cross-environment. Issue:
 
-    gentoo_pc ~ # ln -s /etc/portage/repos.conf /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/repos.conf
+```console
+gentoo_pc ~ # ln -s /etc/portage/repos.conf /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/repos.conf
+gentoo_pc ~ # unlink /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/make.profile
+gentoo_pc ~ # ln -s /usr/portage/profiles/default/linux/arm/13.0/armv5te /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/make.profile
+```
 
 ## Next Steps
 
