@@ -12,14 +12,18 @@ As of version >=2.2.16 of Portage, my [custom Gentoo overlay](https://github.com
 
 If you haven't already installed **git**(1), do so first:
 
-    gentoo_pc ~ # emerge --ask --verbose dev-vcs/git
+```console
+gentoo_pc ~ # emerge --ask --verbose dev-vcs/git
+```
 
 Next, create a custom `/etc/portage/repos.conf` entry for the [**gentoo-b3**](https://github.com/sakaki-/gentoo-b3-overlay) overlay, so Portage knows what to do. Make sure that `/etc/portage/repos.conf` exists, and is a directory. Then, fire up your favourite editor:
 
-    gentoo_pc ~ # nano -w /etc/portage/repos.conf/gentoo-b3.conf
+```console
+gentoo_pc ~ # nano -w /etc/portage/repos.conf/gentoo-b3.conf
+```
 
 and put the following text in the file:
-```
+```ini
 [gentoo-b3]
 
 # Gentoo overlay for the Excito B3 miniserver
@@ -33,15 +37,21 @@ auto-sync = yes
 ```
 Then run:
 
-    gentoo_pc ~ # emaint sync --repo gentoo-b3
+```console
+gentoo_pc ~ # emaint sync --repo gentoo-b3
+```
 
 If you are running on the stable branch by default, allow **~\<your-pc-arch\>** keyword files from this repository. To do so, make sure that `/etc/portage/package.accept_keywords` exists, and is a directory. Then issue: e.g.:
 
-    gentoo_pc ~ # echo '*/*::gentoo-b3 ~amd64' >> /etc/portage/package.accept_keywords/gentoo-b3-repo
+```console
+gentoo_pc ~ # echo '*/*::gentoo-b3 ~amd64' >> /etc/portage/package.accept_keywords/gentoo-b3-repo
+```
 
 You should now be able to install packages from this repository on your PC! Do so now, to install the `buildkernel-b3` tool:
 
-    gentoo_pc ~ # emerge --ask --verbose sys-kernel/buildkernel-b3
+```console
+gentoo_pc ~ # emerge --ask --verbose sys-kernel/buildkernel-b3
+```
 
 ## Creating the Cross-Compilation Toolchain
 
