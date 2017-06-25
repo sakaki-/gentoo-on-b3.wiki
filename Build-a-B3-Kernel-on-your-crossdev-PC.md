@@ -24,15 +24,15 @@ gentoo_pc ~ #  cd /usr/armv5tel-softfloat-linux-gnueabi/usr/src/linux-4.1.6-gent
 Grab a suitable starter config from somewhere, such as [the one used in this project](https://github.com/sakaki-/gentoo-on-b3/blob/master/configs/b3_live_usb_config) ^-^, save it to `.config`, and then run the `buildkernel-b3` script to build the kernel (see its [manpage](https://github.com/sakaki-/gentoo-on-b3/raw/master/reference/buildkernel-b3.pdf) for options - in particular, add `--usb`, if you want to build a kernel that is bootable from USB, rather than the B3's hard drive; `--menuconfig` if you'd like to change the configuration using the editor, at the start of the build; and `--custom-dts=<path_to_dts_file>` if you would like to specify a custom device tree source file, such as the [one used](https://github.com/sakaki-/gentoo-on-b3/raw/master/reference/kirkwood-b3-live-usb.dts) on the live USB (which turns the purple LED on during early boot)):
 ```console
 gentoo_pc linux-4.1.6-gentoo # cp <your config file> .config
-gentoo_pc linux-4.1.6-gentoo # buildkernel-b3
+gentoo_pc linux-4.1.6-gentoo # buildkernel-b3 --zimage
 ```
 This does a parallel `make`, so on a modern PC, it shoudn't take long (5-15 mins).
 
+> NB: these instructions assume you are using version >= 2.0.0 of the live-USB, which has an interstitial ("bootloader") kernel in place to patch and chainload "vanilla" zImage files. Please refer to the `buildkernel-b3` manpage for instructions on building directly-bootable kernels for earlier versions of the live-USB.
+
 When done, you'll have a `deploy_root` directory, which will contain:
 * a `lib` directory, with the modules and firmware for the kernel; and
-* a `boot` directory, which will contain either:
-    * a further `boot` subdirectory, containing `uImage`, `System.map`, and `config` files, if compiling for an HDD deployment (the default, where you did _not_ specify the `--usb` flag to `buildkernel-b3`, above); or
-    * an `install` subdirectory, containing the `install.itb`, `System.map` and `config` files, if compiling for a USB deployment (where you _did_ specify the `--usb` flag to `buildkernel-b3`).
+* a `boot` directory, which will contain the files `zImage`, `System.map`, `config` and `kirkwood-b3.dtb`.
 
 You can now simply copy these files over to the real root (on the B3's hard drive, or the live-USB, as appropriate), and you can try booting with your new kernel!
 
