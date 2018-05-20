@@ -59,20 +59,7 @@ If you haven't already done so, begin by emerging `crossdev` and `dosfstools` on
 ```console
 gentoo_pc ~ # emerge --ask --verbose sys-devel/crossdev sys-fs/dosfstools
 ```
-
-Next, since in the absence of any specific instructions `crossdev` [will use](https://wiki.gentoo.org/wiki/Overlay/Local_overlay#Crossdev) the lowest priority overlay it finds in `/etc/portage/repos.conf/` as home (almost certainly _not_ what you want!), we need to set up an overlay specifically for `crossdev`'s use (this only needs to be done once). Issue:
-```console
-gentoo_pc ~ # mkdir -pv /usr/local/portage-crossdev/{profiles,metadata}
-gentoo_pc ~ # echo 'crossdev' > /usr/local/portage-crossdev/profiles/repo_name
-gentoo_pc ~ # echo 'masters = gentoo' > /usr/local/portage-crossdev/metadata/layout.conf
-gentoo_pc ~ # chown -R portage:portage /usr/local/portage-crossdev 
-```
-If your main Portage tree does not use checksummed manifests (and for avoidance of doubt, this will **not** apply to most users, who should therefore skip this step), you'll also need to issue:
-```console
-gentoo_pc ~ # echo 'thin-manifests = true' >> /usr/local/portage-crossdev/metadata/layout.conf
-```
-
-Next, create the file `/etc/portage/repos.conf/crossdev.conf` and edit it to contain the following text:
+Next, since in the absence of any specific instructions `crossdev` [will use](https://wiki.gentoo.org/wiki/Ebuild_repository/Local_overlay#Crossdev) the lowest priority overlay it finds in `/etc/portage/repos.conf/` as home (almost certainly _not_ what you want!), we need to set up an overlay specifically for `crossdev`'s use (this only needs to be done once). Begin by creating the file `/etc/portage/repos.conf/crossdev.conf` and editing it to contain the following text:
 ```ini
 [crossdev]
 
@@ -81,22 +68,29 @@ priority = 10
 masters = gentoo
 auto-sync = no
 ```
-
-Next, let `crossdev` build a cross-toolchain for our target architecture, using 'stable branch' tools (`gcc` etc.):
-
+Then to prepare `/usr/local/portage-crossdev` for use, issue:
 ```console
-gentoo_pc ~ # crossdev --stable --target armv5tel-softfloat-linux-gnueabi
+gentoo_pc ~ # mkdir -pv /usr/local/portage-crossdev
+gentoo_pc ~ # crossdev --stable -t armv5tel-softfloat-linux-gnueabi --init-target -oO /usr/local/portage-crossdev
 ```
 
-It may complain about `/usr/local/portage-crossdev/metadata/layout.conf` not existing, but `crossdev` *will* create and populate the file for you, so don't worry. It may take a little time to run.
+> If the above command issues warnings about missing attributes, these may safely be ignored; the `--init-target` action will fix them.
 
-Once this command completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There are just a few final steps - to ensure that your current overlays are also available when cross-emerging, and to ensure that you have an appropriate profile in place in your cross-environment. Issue:
-
+Next, if your main Portage tree does not use checksummed manifests (and for avoidance of doubt, this will **not** apply to most users, who should therefore [skip this step](#prep_done)), you'll also need to issue:
 ```console
-gentoo_pc ~ # ln -s /etc/portage/repos.conf /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/repos.conf
-gentoo_pc ~ # unlink /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/make.profile
-gentoo_pc ~ # ln -s /usr/portage/profiles/default/linux/arm/13.0/armv5te /usr/armv5tel-softfloat-linux-gnueabi/etc/portage/make.profile
+gentoo_pc ~ # echo 'thin-manifests = true' >> /usr/local/portage-crossdev/metadata/layout.conf
 ```
+<a id="prep_done"></a>And that's the preparation done! Now, we can use `crossdev` to build a cross-toolchain for our target architecture, using the 'stable branch' tools (i.e., non-bleeding-edge versions of `gcc` etc.). Issue:
+```console
+gentoo_pc ~ # crossdev --stable -t armv5tel-softfloat-linux-gnueabi -oO /usr/local/portage-crossdev
+```
+This may take a little time to run. Once it completes, congratulations, you have a shiny new cross-compilation toolchain on your PC! There's just one last step: ensure that you have an appropriate profile in place in your cross-environment. To do this, issue:
+```console
+gentoo_pc ~ # cd /usr/armv5tel-softfloat-linux-gnueabi/etc/portage
+gentoo_pc portage # rm -f make.profile
+gentoo_pc portage # ln -s /usr/portage/profiles/default/linux/arm/13.0/armv5te make.profile
+```
+and you're done!
 
 ## Next Steps
 
