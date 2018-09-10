@@ -88,7 +88,7 @@ This may take a little time to run. Once it completes, congratulations, you have
 ```console
 gentoo_pc ~ # cd /usr/armv5tel-softfloat-linux-gnueabi/etc/portage
 gentoo_pc portage # rm -f make.profile
-gentoo_pc portage # ln -s /usr/portage/profiles/default/linux/arm/13.0/armv5te make.profile
+gentoo_pc portage # ln -s /usr/portage/profiles/default/linux/arm/17.0/armv5te make.profile
 ```
 and you're done!
 
